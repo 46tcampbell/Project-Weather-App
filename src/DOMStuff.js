@@ -1,4 +1,5 @@
 import { searchWeatherAndDisplay } from "./weatherSearch";
+import { format, parseISO } from "date-fns";
 
 export function initDOMStuff() {
   bindEvents();
@@ -23,7 +24,9 @@ export function displayForecast(forecast) {
     const singleDayWeatherDataDiv = document.createElement("div");
     singleDayWeatherDataDiv.classList.add("single-day-weather-data-div");
     const dayOfTheWeek = document.createElement("h2");
-    dayOfTheWeek.textContent = `Day of the Week: ${day.datetime}`;
+    // using parseISO for timezone mismatch, I don't fully grasp so Google if needed.
+    const parsedDay = parseISO(day.datetime);
+    dayOfTheWeek.textContent = `${format(parsedDay, "EEEE")}`;
     const weatherIcon = document.createElement("h3");
     weatherIcon.textContent = `Weather Icon: ${day.icon}`;
     const maxTemp = document.createElement("h4");
