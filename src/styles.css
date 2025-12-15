@@ -70,3 +70,8 @@ div.single-day-weather-data-div {
   border: 1px solid black;
   padding: 0.5rem 1rem;
 }
+
+div.single-day-weather-data-div img {
+  width: 4rem;
+  height: 4rem;
+}
