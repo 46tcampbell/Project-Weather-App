@@ -1,9 +1,18 @@
 import { getWeatherData } from "./weatherData";
 import { domElements } from "./DOMStuff";
+import { displayForecast } from "./DOMStuff";
 
-function startWeatherSearch(e) {
-  e.preventDefault();
-  getWeatherData(domElements.location.value);
+export async function startWeatherSearch() {
+  const weatherData = await getWeatherData(domElements.location.value);
+  return weatherData;
 }
 
-export { startWeatherSearch };
+export async function searchWeatherAndDisplay(e) {
+  try {
+    e.preventDefault();
+    const fifteenDayForecast = await startWeatherSearch();
+    displayForecast(fifteenDayForecast);
+  } catch (error) {
+    return console.log(error);
+  }
+}

@@ -15,16 +15,20 @@ async function processWeatherDataResponse(response) {
     const fifteenDayForecast = weatherData.days;
     console.log(weatherData);
     console.log({ fifteenDayForecast });
-    return weatherData.days;
+    return fifteenDayForecast;
   } catch (error) {
     return console.log(error);
   }
 }
 
 async function getWeatherData(location) {
-  const response = await fetchWeatherData(location);
-  const weatherData = await processWeatherDataResponse(response);
-  return weatherData;
+  try {
+    const response = await fetchWeatherData(location);
+    const weatherData = await processWeatherDataResponse(response);
+    return weatherData;
+  } catch (error) {
+    return console.log(error);
+  }
 }
 
 export { getWeatherData };

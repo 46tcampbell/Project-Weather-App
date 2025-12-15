@@ -1,18 +1,56 @@
-import { startWeatherSearch } from "./weatherSearch";
+import { searchWeatherAndDisplay } from "./weatherSearch";
 
-function initDOMStuff() {
+export function initDOMStuff() {
   bindEvents();
 }
 
 // Cache DOM
-const domElements = {};
+export const domElements = {};
 domElements.form = document.querySelector("#form");
 domElements.location = domElements.form.querySelector("#location");
+domElements.container = document.querySelector("#container");
 
 // Bind Events
 
 function bindEvents() {
-  domElements.form.addEventListener("submit", startWeatherSearch);
+  domElements.form.addEventListener("submit", searchWeatherAndDisplay);
+}
+
+export function displayForecast(forecast) {
+  const fragment = document.createDocumentFragment();
+  forecast.forEach((day) => {
+    // create new DOM elements and assign weather data
+    const singleDayWeatherDataDiv = document.createElement("div");
+    singleDayWeatherDataDiv.classList.add("single-day-weather-data-div");
+    const dayOfTheWeek = document.createElement("h2");
+    dayOfTheWeek.textContent = `Day of the Week: ${day.datetime}`;
+    const weatherIcon = document.createElement("h3");
+    weatherIcon.textContent = `Weather Icon: ${day.icon}`;
+    const maxTemp = document.createElement("h4");
+    maxTemp.textContent = `Max Temp: ${day.tempmax}`;
+    const maxFeelsLike = document.createElement("p");
+    maxFeelsLike.textContent = `Max Feels Like: ${day.feelslikemax}`;
+    const minTemp = document.createElement("h4");
+    minTemp.textContent = `Min Temp: ${day.tempmin}`;
+    const minFeelsLike = document.createElement("p");
+    minFeelsLike.textContent = `Min Feels Like: ${day.feelslikemin}`;
+    const conditions = document.createElement("h4");
+    conditions.textContent = `Conditions: ${day.conditions}`;
+    const precipitationChance = document.createElement("h4");
+    precipitationChance.textContent = `Precipitation Chance: ${day.precipprob}`;
+
+    // append elements to new div
+    singleDayWeatherDataDiv.appendChild(dayOfTheWeek);
+    singleDayWeatherDataDiv.appendChild(weatherIcon);
+    singleDayWeatherDataDiv.appendChild(maxTemp);
+    singleDayWeatherDataDiv.appendChild(maxFeelsLike);
+    singleDayWeatherDataDiv.appendChild(minTemp);
+    singleDayWeatherDataDiv.appendChild(minFeelsLike);
+    singleDayWeatherDataDiv.appendChild(conditions);
+    singleDayWeatherDataDiv.appendChild(precipitationChance);
+    fragment.appendChild(singleDayWeatherDataDiv);
+  });
+  domElements.container.appendChild(fragment);
 }
 
 // class DOMStuff {
@@ -31,5 +69,3 @@ function bindEvents() {
 //     this.form.addEventListener("submit", startWeatherSearch.bind(this));
 //   }
 // }
-
-export { initDOMStuff, domElements };
