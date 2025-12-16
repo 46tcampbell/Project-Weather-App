@@ -20,6 +20,7 @@ function bindEvents() {
 export async function displayForecast(forecasts) {
   domElements.container.textContent = "";
   const fragment = document.createDocumentFragment();
+
   for (const forecast of forecasts) {
     // create new DOM elements and assign weather data
     const singleDayWeatherDataDiv = document.createElement("div");
@@ -36,15 +37,15 @@ export async function displayForecast(forecasts) {
     const maxTemptDiv = document.createElement("div");
     maxTemptDiv.classList.add("max-temp-div");
     const maxTemp = document.createElement("h4");
-    maxTemp.textContent = `Max: ${forecast.tempmax}`;
+    maxTemp.textContent = `Max: ${forecast.tempmax}°`;
     const maxFeelsLike = document.createElement("p");
-    maxFeelsLike.textContent = `${forecast.feelslikemax}`;
+    maxFeelsLike.textContent = `${forecast.feelslikemax}°`;
     const minTemptDiv = document.createElement("div");
     minTemptDiv.classList.add("min-temp-div");
     const minTemp = document.createElement("h4");
-    minTemp.textContent = `Min: ${forecast.tempmin}`;
+    minTemp.textContent = `Min: ${forecast.tempmin}°`;
     const minFeelsLike = document.createElement("p");
-    minFeelsLike.textContent = ` ${forecast.feelslikemin}`;
+    minFeelsLike.textContent = ` ${forecast.feelslikemin}°`;
     const conditions = document.createElement("h4");
     conditions.textContent = `${forecast.conditions}`;
     conditions.classList.add("conditions");

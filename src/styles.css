@@ -60,8 +60,36 @@ h6 {
 
 /* End of Josh's Custom CSS Reset */
 
+:root {
+  --aside-color: rgba(7, 121, 252, 0.76);
+}
+
 body {
   font-family: system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  grid-template-rows: 1fr max-content 1fr;
+  grid-template-areas:
+    "header header"
+    "aside main"
+    "footer footer";
+}
+
+#header {
+  grid-area: header;
+}
+
+#aside {
+  grid-area: aside;
+  background-color: var(--aside-color);
+}
+
+#main {
+  grid-area: main;
+}
+
+#footer {
+  grid-area: footer;
 }
 
 div#container {

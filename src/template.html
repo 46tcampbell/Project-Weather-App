@@ -6,24 +6,34 @@
     <title>Document</title>
   </head>
   <body>
-    <form action="" id="form">
-      <label for="location"
-        >Enter an address, lat/long location or US ZIP Code:
-      </label>
-      <input type="search" name="location" id="location" />
-      <button>Get Weather Forecast</button>
+    <header id="header">
+      <form action="" id="form">
+        <label for="location"
+          >Enter an address, lat/long location or US ZIP Code:
+        </label>
+        <input type="search" name="location" id="location" />
+        <button>Get Weather Forecast</button>
+      </form>
+    </header>
+    <aside id="aside">
+      <button>Display in Celsius</button>
+    </aside>
+    <main id="main">
+      <div id="container">
+        <div class="single-day-weather-data-div">
+          <h2>Day of the Week</h2>
+          <h3>Weather Icon</h3>
+          <h4>Max Temp</h4>
+          <p>Max Feels Like</p>
+          <h4>Min Temp</h4>
+          <p>Min Feels Like</p>
+          <h4>Conditions</h4>
+          <h4>Precipitation Chance (%)</h4>
+        </div>
       </div>
-    </form>
-    <div id="container">
-      <div class="single-day-weather-data-div">
-        <h2>Day of the Week</h2>
-        <h3>Weather Icon</h3>
-        <h4>Max Temp</h4>
-        <p>Max Feels Like</p>
-        <h4>Min Temp</h4>
-        <p>Min Feels Like</p>
-        <h4>Conditions</h4>
-        <h4>Precipitation Chance (%)</h4>
-      </div>
+    </main>
+    <footer id="footer">
+      <div>&copy; T$ Productions</div>
+    </footer>
   </body>
 </html>
