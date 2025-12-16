@@ -24,33 +24,45 @@ export async function displayForecast(forecasts) {
     // create new DOM elements and assign weather data
     const singleDayWeatherDataDiv = document.createElement("div");
     singleDayWeatherDataDiv.classList.add("single-day-weather-data-div");
-    const dayOfTheWeek = document.createElement("h2");
+    const dayOfTheWeek = document.createElement("h3");
+    dayOfTheWeek.classList.add("day-of-the-week");
     // using parseISO for timezone mismatch, I don't fully grasp so Google if needed.
     const parsedDay = parseISO(forecast.datetime);
-    dayOfTheWeek.textContent = `${format(parsedDay, "EEEE")}`;
+    dayOfTheWeek.textContent = `${format(parsedDay, "EEEE")} the ${format(parsedDay, "do")}`;
     const weatherIcon = document.createElement("img");
     const weatherIconSource = await import(`./images/${forecast.icon}.svg`);
     weatherIcon.src = weatherIconSource.default;
+    weatherIcon.classList.add("weather-icon");
+    const maxTemptDiv = document.createElement("div");
+    maxTemptDiv.classList.add("max-temp-div");
     const maxTemp = document.createElement("h4");
-    maxTemp.textContent = `Max Temp: ${forecast.tempmax}`;
+    maxTemp.textContent = `Max: ${forecast.tempmax}`;
     const maxFeelsLike = document.createElement("p");
-    maxFeelsLike.textContent = `Max Feels Like: ${forecast.feelslikemax}`;
+    maxFeelsLike.textContent = `${forecast.feelslikemax}`;
+    const minTemptDiv = document.createElement("div");
+    minTemptDiv.classList.add("min-temp-div");
     const minTemp = document.createElement("h4");
-    minTemp.textContent = `Min Temp: ${forecast.tempmin}`;
+    minTemp.textContent = `Min: ${forecast.tempmin}`;
     const minFeelsLike = document.createElement("p");
-    minFeelsLike.textContent = `Min Feels Like: ${forecast.feelslikemin}`;
+    minFeelsLike.textContent = ` ${forecast.feelslikemin}`;
     const conditions = document.createElement("h4");
-    conditions.textContent = `Conditions: ${forecast.conditions}`;
+    conditions.textContent = `${forecast.conditions}`;
+    conditions.classList.add("conditions");
     const precipitationChance = document.createElement("h4");
-    precipitationChance.textContent = `Precipitation Chance: ${forecast.precipprob}`;
+    precipitationChance.textContent = `Precipitation Chance: ${forecast.precipprob}%`;
+    precipitationChance.classList.add("precipitation-chance");
 
-    // append elements to new div
+    // append inside card elements to respective divs
+    maxTemptDiv.appendChild(maxTemp);
+    maxTemptDiv.appendChild(maxFeelsLike);
+    minTemptDiv.appendChild(minTemp);
+    minTemptDiv.appendChild(minFeelsLike);
+
+    // append elements to card div
     singleDayWeatherDataDiv.appendChild(dayOfTheWeek);
     singleDayWeatherDataDiv.appendChild(weatherIcon);
-    singleDayWeatherDataDiv.appendChild(maxTemp);
-    singleDayWeatherDataDiv.appendChild(maxFeelsLike);
-    singleDayWeatherDataDiv.appendChild(minTemp);
-    singleDayWeatherDataDiv.appendChild(minFeelsLike);
+    singleDayWeatherDataDiv.appendChild(maxTemptDiv);
+    singleDayWeatherDataDiv.appendChild(minTemptDiv);
     singleDayWeatherDataDiv.appendChild(conditions);
     singleDayWeatherDataDiv.appendChild(precipitationChance);
     fragment.appendChild(singleDayWeatherDataDiv);

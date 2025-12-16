@@ -4,6 +4,7 @@ import { displayForecast } from "./DOMStuff";
 
 export async function startWeatherSearch() {
   const weatherData = await getWeatherData(domElements.location.value);
+  domElements.location.value = "";
   return weatherData;
 }
 

@@ -60,6 +60,10 @@ h6 {
 
 /* End of Josh's Custom CSS Reset */
 
+body {
+  font-family: system-ui, sans-serif;
+}
+
 div#container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -69,9 +73,43 @@ div#container {
 div.single-day-weather-data-div {
   border: 1px solid black;
   padding: 0.5rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: min-content min-content 1fr min-content min-content;
+  grid-template-areas:
+    "day-of-the-week day-of-the-week"
+    "weather-icon weather-icon"
+    "max-temp-div min-temp-div"
+    "conditions conditions"
+    "precipitation-chance precipitation-chance";
+  gap: 0.3rem;
+  text-align: center;
+  align-items: center;
+  justify-items: center;
 }
 
-div.single-day-weather-data-div img {
+.day-of-the-week {
+  grid-area: day-of-the-week;
+}
+
+.weather-icon {
+  grid-area: weather-icon;
   width: 4rem;
   height: 4rem;
+  /* align-self: center; */
+}
+
+.max-temp-div {
+  grid-area: max-temp-div;
+}
+
+.min-temp-div {
+  grid-area: min-temp-div;
+}
+
+.conditions {
+  grid-area: conditions;
+}
+.precipitation-chance {
+  grid-area: precipitation-chance;
 }
