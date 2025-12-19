@@ -71,21 +71,12 @@ export async function displayForecast(forecasts) {
     fragment.appendChild(singleDayWeatherDataDiv);
   }
   domElements.container.appendChild(fragment);
+  domElements.celsiusButton.classList.remove("hidden");
 }
 
-// class DOMStuff {
-//   constructor() {
-//     this.init();
-//   }
-//   init() {
-//     this.cacheDom();
-//     this.bindEvents();
-//   }
-//   cacheDom() {
-//     this.form = document.querySelector("#form");
-//     this.location = this.form.querySelector("#location");
-//   }
-//   bindEvents() {
-//     this.form.addEventListener("submit", startWeatherSearch.bind(this));
-//   }
-// }
+export function toggleCelsiusButtonText() {
+  domElements.celsiusButton.textContent =
+    domElements.celsiusButton.textContent === "Display in Celsius"
+      ? "Display in Fahrenheit"
+      : "Display in Celsius";
+}

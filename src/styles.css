@@ -141,3 +141,7 @@ div.single-day-weather-data-div {
 .precipitation-chance {
   grid-area: precipitation-chance;
 }
+
+.hidden {
+  display: none;
+}

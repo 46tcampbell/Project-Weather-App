@@ -1,14 +1,14 @@
-let isCelsius = false;
+export let isCelsius = false;
 
-function toggleIsCelsius() {
+export function toggleIsCelsius() {
   isCelsius = !isCelsius;
 }
 
-function makeCelsiusFalse() {
+export function makeCelsiusFalse() {
   isCelsius = false;
 }
 
-function makeURL(location, isCelsius) {
+export function makeURL(location, isCelsius) {
   if (isCelsius) {
     const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&key=KWBLL532X2WR83J3M6UM8UH2F&contentType=json`;
     return url;
@@ -40,7 +40,7 @@ async function processWeatherDataResponse(response) {
   }
 }
 
-async function getWeatherData(url) {
+export async function getWeatherData(url) {
   try {
     const response = await fetchWeatherData(url);
     const weatherData = await processWeatherDataResponse(response);
@@ -49,11 +49,3 @@ async function getWeatherData(url) {
     return console.log(error);
   }
 }
-
-export {
-  getWeatherData,
-  makeURL,
-  isCelsius,
-  toggleIsCelsius,
-  makeCelsiusFalse,
-};
