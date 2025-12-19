@@ -1,4 +1,4 @@
-import { searchWeatherAndDisplay } from "./weatherSearch";
+import { searchWeatherAndDisplay, toggleWeatherUnits } from "./weatherSearch";
 import { format, parseISO } from "date-fns";
 
 export function initDOMStuff() {
@@ -10,11 +10,13 @@ export const domElements = {};
 domElements.form = document.querySelector("#form");
 domElements.location = domElements.form.querySelector("#location");
 domElements.container = document.querySelector("#container");
+domElements.celsiusButton = document.querySelector("#celsius-button");
 
 // Bind Events
 
 function bindEvents() {
   domElements.form.addEventListener("submit", searchWeatherAndDisplay);
+  domElements.celsiusButton.addEventListener("click", toggleWeatherUnits);
 }
 
 export async function displayForecast(forecasts) {
