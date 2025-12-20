@@ -27,6 +27,10 @@ export async function displayForecast(forecasts) {
     // create new DOM elements and assign weather data
     const singleDayWeatherDataDiv = document.createElement("div");
     singleDayWeatherDataDiv.classList.add("single-day-weather-data-div");
+    updateBackgroundColorWithWeatherIcon(
+      singleDayWeatherDataDiv,
+      `${forecast.icon}`,
+    );
     const dayOfTheWeek = document.createElement("h3");
     dayOfTheWeek.classList.add("day-of-the-week");
     // using parseISO for timezone mismatch, I don't fully grasp so Google if needed.
@@ -79,4 +83,39 @@ export function toggleCelsiusButtonText() {
     domElements.celsiusButton.textContent === "Display in Celsius"
       ? "Display in Fahrenheit"
       : "Display in Celsius";
+}
+
+function updateBackgroundColorWithWeatherIcon(DOMElement, icon) {
+  // Remove previous color classes and add the new one
+  DOMElement.classList.remove(
+    "clear-day",
+    "clear-night",
+    "cloudy",
+    "partly-cloudy-day",
+    "partly-cloudy-night",
+    "fog",
+    "rain",
+    "snow",
+    "wind",
+  );
+
+  if (icon === "clear-day") {
+    DOMElement.classList.add("clear-day");
+  } else if (icon === "clear-night") {
+    DOMElement.classList.add("clear-night");
+  } else if (icon === "cloudy") {
+    DOMElement.classList.add("cloudy");
+  } else if (icon === "partly-cloudy-day") {
+    DOMElement.classList.add("partly-cloudy-day");
+  } else if (icon === "partly-cloudy-night") {
+    DOMElement.classList.add("partly-cloudy-night");
+  } else if (icon === "fog") {
+    DOMElement.classList.add("fog");
+  } else if (icon === "rain") {
+    DOMElement.classList.add("rain");
+  } else if (icon === "snow") {
+    DOMElement.classList.add("snow");
+  } else if (icon === "wind") {
+    DOMElement.classList.add("wind");
+  }
 }
