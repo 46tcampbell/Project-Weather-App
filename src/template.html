@@ -8,14 +8,18 @@
   <body>
     <header id="header">
       <form action="" id="form">
-        <label for="location"
-          >Enter an address, lat/long location or US ZIP Code:
-        </label>
-        <input type="search" name="location" id="location" />
+        <label for="location">Search Weather: </label>
+        <input
+          type="search"
+          name="location"
+          id="location"
+          placeholder="address, lat/long location or US ZIP Code"
+        />
         <button>Get Weather Forecast</button>
       </form>
     </header>
     <aside id="aside">
+      <h2 id="search-display"></h2>
       <button id="celsius-button" class="hidden">Display in Celsius</button>
     </aside>
     <main id="main">

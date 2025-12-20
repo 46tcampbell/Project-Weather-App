@@ -1,4 +1,5 @@
 export let isCelsius = false;
+export let searchDisplay;
 
 export function toggleIsCelsius() {
   isCelsius = !isCelsius;
@@ -34,6 +35,8 @@ async function processWeatherDataResponse(response) {
     const fifteenDayForecast = weatherData.days;
     console.log(weatherData);
     console.log({ fifteenDayForecast });
+    console.log(weatherData.resolvedAddress);
+    searchDisplay = weatherData.resolvedAddress;
     return fifteenDayForecast;
   } catch (error) {
     return console.log(error);

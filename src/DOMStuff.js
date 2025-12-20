@@ -1,5 +1,6 @@
 import { searchWeatherAndDisplay, toggleWeatherUnits } from "./weatherSearch";
 import { format, parseISO } from "date-fns";
+import { searchDisplay } from "./weatherData";
 
 export function initDOMStuff() {
   bindEvents();
@@ -11,6 +12,7 @@ domElements.form = document.querySelector("#form");
 domElements.location = domElements.form.querySelector("#location");
 domElements.container = document.querySelector("#container");
 domElements.celsiusButton = document.querySelector("#celsius-button");
+domElements.searchDisplay = document.querySelector("#search-display");
 
 // Bind Events
 
@@ -58,7 +60,7 @@ export async function displayForecast(forecasts) {
     const precipitationChance = document.createElement("h4");
     precipitationChance.textContent = `Precipitation Chance: ${forecast.precipprob}%`;
     precipitationChance.classList.add("precipitation-chance");
-
+    domElements.searchDisplay.textContent = `Displaying weather for ${searchDisplay}`;
     // append inside card elements to respective divs
     maxTemptDiv.appendChild(maxTemp);
     maxTemptDiv.appendChild(maxFeelsLike);
